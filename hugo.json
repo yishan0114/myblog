@@ -6,7 +6,11 @@
   "theme": "hugo-theme-stack",
   "copyright": "Yishan Tsai",
   "outputs": {
-    "home": ["HTML", "RSS", "JSON"]
+    "home": [
+      "HTML",
+      "RSS",
+      "JSON"
+    ]
   },
   "menu": {
     "main": [
@@ -27,7 +31,8 @@
         "url": "https://www.instagram.com/yishan_tsai.13/",
         "params": {
           "icon": "brand-instagram"
-        }
+        },
+        "weight": 1
       },
       {
         "identifier": "email",
@@ -35,12 +40,24 @@
         "url": "mailto:sandy.star.tsai@gmail.com",
         "params": {
           "icon": "mail"
+        },
+        "weight": 2
+      },
+      {
+        "identifier": "rss",
+        "name": "RSS",
+        "url": "/index.xml",
+        "weight": 3,
+        "params": {
+          "icon": "rss"
         }
       }
     ]
   },
   "params": {
-    "mainSections": ["post"],
+    "mainSections": [
+      "post"
+    ],
     "sidebar": {
       "subtitle": "哈囉我是蔡佾珊，歡迎你來看我的文章！",
       "avatar": {
@@ -50,18 +67,22 @@
       }
     },
     "widgets": {
-        "homepage": [
-            { "type": "search" },
-            { "type": "archives" },
-            { "type": "categories" },
-            { "type": "tag-cloud" }
-        ],
-        "page": [
-            { "type": "search" },
-            { "type": "archives" },
-            { "type": "categories" },
-            { "type": "tag-cloud" }
-        ]
+      "homepage": [
+        {
+          "type": "search"
+        },
+        {
+          "type": "archives"
+        }
+      ],
+      "page": [
+        {
+          "type": "search"
+        },
+        {
+          "type": "toc"
+        }
+      ]
     }
   }
 }

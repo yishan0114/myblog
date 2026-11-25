@@ -1,0 +1,21 @@
+{{ define "body-class" }}template-random{{ end }}
+{{ define "main" }}
+{{- $pages := where site.RegularPages "Type" "in" site.Params.mainSections -}}
+{{- $links := slice -}}
+{{- range $pages -}}{{- $links = $links | append .RelPermalink -}}{{- end -}}
+<article class="main-article">
+    <div class="article-content">
+        <p>正在幫你隨機挑一篇文章……</p>
+        <noscript><p>需要開啟 JavaScript 才能隨機挑選文章，也可以到<a href="{{ "archives/" | relURL }}">文章列表</a>自己逛逛。</p></noscript>
+    </div>
+</article>
+<script>
+    (function () {
+        var links = {{ $links }};
+        if (links.length) {
+            window.location.replace(links[Math.floor(Math.random() * links.length)]);
+        }
+    })();
+</script>
+{{ partialCached "footer/footer" . }}
+{{ end }}
