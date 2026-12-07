@@ -1,0 +1,33 @@
+{{- /* 留言區專用版面：只顯示標題、說明文字與留言區，不顯示日期和閱讀時間 */ -}}
+{{ define "body-class" }}article-page{{ end }}
+
+{{ define "main" }}
+<article class="main-article">
+    <header class="article-header">
+        <div class="article-details">
+            <div class="article-title-wrapper">
+                <h2 class="article-title">
+                    <a href="{{ .RelPermalink }}">{{- .Title -}}</a>
+                </h2>
+            </div>
+        </div>
+    </header>
+
+    {{ partial "article/components/content" . }}
+</article>
+
+{{ partial "comments/include" . }}
+
+{{- /* 留言區配色：沿用主題的強調色（淺色 #34495e、深色 #ecf0f1），取代 Waline 預設的綠色 */ -}}
+<style>
+    #waline [data-waline] {
+        --waline-theme-color: var(--accent-color);
+        --waline-active-color: var(--accent-color-darker);
+    }
+    #waline .wl-btn.primary {
+        color: var(--accent-color-text);
+    }
+</style>
+
+{{ partialCached "footer/footer" . }}
+{{ end }}

@@ -83,6 +83,31 @@
           "type": "toc"
         }
       ]
+    },
+    "comments": {
+      "enabled": true,
+      "provider": "waline",
+      "waline": {
+        "serverURL": "https://myblog-comments-two.vercel.app",
+        "lang": "zh-TW",
+        "meta": [
+          "nick",
+          "mail",
+          "link"
+        ],
+        "requiredMeta": [
+          "nick"
+        ],
+        "imageUploader": false,
+        "locale": {
+          "placeholder": "想說些什麼呢？在這裡留下你的話……",
+          "mail": "電子郵件",
+          "optional": "選填",
+          "admin": "管理員"
+        },
+        "search": false,
+        "emoji": false
+      }
     }
   }
 }
