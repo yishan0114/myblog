@@ -5,6 +5,9 @@
   "hasCJKLanguage": true,
   "theme": "hugo-theme-stack",
   "copyright": "Yishan Tsai",
+  "pagination": {
+    "pagerSize": 1000
+  },
   "outputs": {
     "home": [
       "HTML",
