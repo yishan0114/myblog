@@ -53,7 +53,7 @@ _最後更新：2026-12-16_
 - Audio-Technica ATR2100x - 
 
 ### 💰 訂閱制服務
-- Netflix - 
+- Netflix - [《二十五，二十一》](https://www.netflix.com/title/81517168)和[《愛在大都會》](https://www.netflix.com/TITLE/81340910)好好看喔（偷偷推坑 XD）
 - Claude - 任何疑難雜症都問它
-- Apple Music - 古典樂 App 太方便了，而且兩個 app 都支援 Android 裝置
+- Apple Music - 古典樂 App 太方便了，而且兩個 App 都支援 Android 裝置
 - iCloud - 
