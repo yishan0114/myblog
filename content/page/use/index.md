@@ -1,6 +1,8 @@
 ---
 title: "愛用"
 slug: "use"
+aliases:
+    - /page/use/
 layout: "plain"
 comments: false
 menu:

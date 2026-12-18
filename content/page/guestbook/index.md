@@ -1,7 +1,11 @@
 ---
 title: "留言區"
 slug: "comments"
+aliases:
+    - /page/comments/
 comments: true
+# 舊留言存在 /page/comments/ 底下，保留這行留言才會繼續顯示
+walinePath: /page/comments/
 layout: "guestbook"
 menu:
     main:

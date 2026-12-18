@@ -16,7 +16,41 @@
     {{ partial "article/components/content" . }}
 </article>
 
-{{ partial "comments/include" . }}
+{{- /* 留言區：網址從 /page/comments/ 改成 /comments/ 後，Waline 用 path 指回舊路徑，舊留言才不會不見（front matter 的 walinePath） */ -}}
+{{- if .Site.Params.comments.enabled -}}
+{{- $page := . -}}
+<script src='//unpkg.com/@waline/client@v2/dist/waline.js'></script>
+<link href='//unpkg.com/@waline/client@v2/dist/waline.css' rel='stylesheet'/>
+<div id="waline" class="waline-container"></div>
+<style>
+    .waline-container {
+        background-color: var(--card-background);
+        border-radius: var(--card-border-radius);
+        box-shadow: var(--shadow-l1);
+        padding: var(--card-padding);
+        --waline-font-size: var(--article-font-size);
+    }
+    .waline-container .wl-count {
+        color: var(--card-text-color-main);
+    }
+</style>
+{{- with .Site.Params.comments.waline -}}
+{{- $config := dict "el" "#waline" "dark" `html[data-scheme="dark"]` -}}
+{{- with $page.Params.walinePath -}}
+    {{- $config = merge $config (dict "path" .) -}}
+{{- end -}}
+{{- $replaceKeys := dict "serverurl" "serverURL" "requiredmeta" "requiredMeta" "wordlimit" "wordLimit" "pagesize" "pageSize" "imageuploader" "imageUploader" "texrenderer" "texRenderer" "turnstilekey" "turnstileKey" -}}
+{{- range $key, $val := . -}}
+    {{- if ne $val nil -}}
+        {{- $k := default $key (index $replaceKeys $key) -}}
+        {{- $config = merge $config (dict $k $val) -}}
+    {{- end -}}
+{{- end -}}
+<script>
+    Waline.init({{ $config | jsonify | safeJS }});
+</script>
+{{- end -}}
+{{- end }}
 
 {{- /* 留言區配色：沿用主題的強調色（淺色 #34495e、深色 #ecf0f1），取代 Waline 預設的綠色 */ -}}
 <style>

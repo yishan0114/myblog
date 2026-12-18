@@ -4,6 +4,9 @@
   "title": "13 的部落格",
   "hasCJKLanguage": true,
   "theme": "hugo-theme-stack",
+  "permalinks": {
+    "page": "/:slug/"
+  },
   "copyright": "Yishan Tsai",
   "pagination": {
     "pagerSize": 1000
