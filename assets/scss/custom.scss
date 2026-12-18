@@ -198,3 +198,13 @@
         &:hover { text-decoration: underline; }
     }
 }
+
+/* 近況卡片的文字顏色跟著主題走（深色模式才看得清楚） */
+.now-card,
+.now-intro {
+    color: var(--card-text-color-main);
+
+    h2 {
+        color: var(--card-text-color-main);
+    }
+}
