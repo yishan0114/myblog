@@ -1,0 +1,4 @@
+article:
+    readingTime:
+        one: "閱讀時間約 {{ .Count }} 分鐘"
+        other: "閱讀時間約 {{ .Count }} 分鐘"

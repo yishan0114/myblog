@@ -213,3 +213,29 @@
 :root {
     --base-font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
 }
+
+/* 右側欄：小圖示和標題放同一行 */
+.right-sidebar .widget {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    column-gap: 8px;
+
+    > * {
+        grid-column: 1 / -1;
+    }
+
+    > .widget-icon {
+        grid-column: 1;
+        display: flex;
+    }
+
+    > .widget-title {
+        grid-column: 2;
+        margin: 0;
+    }
+
+    > .widget-title + * {
+        margin-top: 10px;
+    }
+}
