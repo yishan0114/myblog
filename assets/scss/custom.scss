@@ -208,3 +208,8 @@
         color: var(--card-text-color-main);
     }
 }
+
+/* 英文和數字改用系統字體（Mac 是 SF Pro、Windows 是 Segoe UI），中文維持原本的系統中文字體 */
+:root {
+    --base-font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+}
