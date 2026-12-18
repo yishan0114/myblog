@@ -239,3 +239,8 @@
         margin-top: 10px;
     }
 }
+
+/* 淺色模式的底色：比主題原本的 #f5f5fa 再紫一點點（深色模式不變） */
+:root {
+    --body-background: #f5f3fb;
+}
