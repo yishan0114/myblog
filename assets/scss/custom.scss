@@ -183,3 +183,18 @@
         }
     }
 }
+
+/* 左側欄自我介紹下面的文章篇數 */
+.site-stats {
+    margin: 6px 0 0;
+    font-size: 1.4rem;
+    color: var(--body-text-color);
+
+    a {
+        font-weight: 700;
+        color: var(--accent-color);
+        margin: 0 2px;
+
+        &:hover { text-decoration: underline; }
+    }
+}
