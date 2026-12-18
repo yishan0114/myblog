@@ -1,0 +1,22 @@
+{{- /* 側邊欄小工具：最新一篇近況的摘要（hugo.json 的 widgets 裡用 "type": "now"） */ -}}
+{{- with site.GetPage "/now" -}}
+{{- $section := . -}}
+{{- with .RegularPages.ByDate.Reverse -}}
+{{- $p := index . 0 -}}
+<section class="widget now-widget">
+    <div class="widget-icon">
+        {{ partial "helper/icon" "clock" }}
+    </div>
+    <h2 class="widget-title section-title">近況</h2>
+
+    <a class="now-widget-card" href="{{ $section.RelPermalink }}">
+        <div class="now-widget-head">
+            <span class="now-dot"></span>
+            <time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date | time.Format (or site.Params.dateFormat.published "2006-01-02") }} 更新</time>
+        </div>
+        <p class="now-widget-summary">{{ with $p.Params.summary }}{{ . | markdownify | plainify }}{{ else }}{{ $p.Summary | plainify | truncate 80 }}{{ end }}</p>
+        <span class="now-widget-more">看完整近況 →</span>
+    </a>
+</section>
+{{- end -}}
+{{- end -}}

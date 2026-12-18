@@ -1,0 +1,185 @@
+/* ---------- 近況（/now）---------- */
+:root {
+    --now-color: #9a8fd8; /* 近況的點點和左邊線條的顏色 */
+}
+
+.now-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1.4rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: var(--card-text-color-secondary);
+}
+
+.now-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--now-color);
+
+    &.is-past {
+        background: var(--card-text-color-secondary);
+    }
+}
+
+.now-page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--section-separation);
+}
+
+.now-hero {
+    background: var(--card-background);
+    border-radius: var(--card-border-radius);
+    box-shadow: var(--shadow-l1);
+    padding: var(--card-padding);
+    border-left: 4px solid var(--now-color);
+
+    .now-summary {
+        margin: 12px 0 10px;
+        font-size: var(--article-font-size);
+        line-height: 1.7;
+        color: var(--card-text-color-main);
+    }
+
+    .now-updated {
+        font-size: 1.3rem;
+        color: var(--card-text-color-secondary);
+
+        a { color: var(--accent-color); }
+    }
+}
+
+.now-history {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+
+    .now-history-title {
+        font-size: 1.3rem;
+        color: var(--body-text-color);
+    }
+
+    ol {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    a {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 999px;
+        font-size: 1.3rem;
+        color: var(--card-text-color-secondary);
+        background: var(--card-background);
+        border: 1px dashed var(--card-separator-color);
+        transition: color 0.2s, border-color 0.2s;
+
+        &:hover { color: var(--accent-color); border-color: var(--accent-color); }
+    }
+
+    .is-current a {
+        color: var(--accent-color);
+        border-style: solid;
+        border-color: var(--accent-color);
+        font-weight: 600;
+    }
+}
+
+.now-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.now-card {
+    background: var(--card-background);
+    border-radius: var(--card-border-radius);
+    box-shadow: var(--shadow-l1);
+    padding: var(--card-padding) !important;
+    margin: 0 !important;
+
+    h2 {
+        margin-top: 0 !important;
+        font-size: 1.9rem;
+    }
+}
+
+.now-intro {
+    padding: 0 !important;
+}
+
+/* 側邊欄的近況小工具 */
+.now-widget-card {
+    display: block;
+    background: var(--card-background);
+    border-radius: var(--card-border-radius);
+    box-shadow: var(--shadow-l1);
+    padding: 18px 20px;
+    border-left: 4px solid var(--now-color);
+    color: var(--card-text-color-main);
+    transition: box-shadow 0.3s ease;
+
+    &:hover { box-shadow: var(--shadow-l2); }
+
+    .now-widget-head {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 1.3rem;
+        color: var(--card-text-color-secondary);
+    }
+
+    .now-widget-summary {
+        margin: 10px 0;
+        font-size: 1.5rem;
+        line-height: 1.7;
+    }
+
+    .now-widget-more {
+        font-size: 1.3rem;
+        color: var(--accent-color);
+    }
+}
+
+/* 側邊欄的站內連結：右邊的路徑用比較淡的字 */
+.site-links .count {
+    font-size: 1.3rem;
+    color: var(--card-text-color-tertiary, var(--card-text-color-secondary));
+}
+
+/* 右側欄排緊一點，讓近況、紀錄、站內連結不用捲動就看得到 */
+.right-sidebar {
+    gap: 22px;
+
+    .widget-icon svg {
+        width: 24px;
+        height: 24px;
+    }
+
+    .widget-title {
+        margin: 4px 0 10px;
+    }
+}
+
+/* 站內連結：拿掉分隔線、行距縮小 */
+.widget.site-links {
+    .archives-year:not(:last-of-type) {
+        border-bottom: none;
+    }
+
+    .widget-archive--list {
+        padding: 8px 0;
+
+        a {
+            padding: 8px 25px;
+        }
+    }
+}

@@ -1,0 +1,18 @@
+{{- /* 側邊欄小工具：站內連結。連結清單在 hugo.json 的 widgets → links → params.links 裡改 */ -}}
+<section class="widget archives site-links">
+    <div class="widget-icon">
+        {{ partial "helper/icon" "link" }}
+    </div>
+    <h2 class="widget-title section-title">{{ default "站內連結" .Params.title }}</h2>
+
+    <div class="widget-archive--list">
+        {{ range .Params.links }}
+            <div class="archives-year">
+                <a href="{{ .url | relURL }}">
+                    <span class="year">{{ .name }}</span>
+                    <span class="count">{{ strings.TrimSuffix "/" .url }}</span>
+                </a>
+            </div>
+        {{ end }}
+    </div>
+</section>

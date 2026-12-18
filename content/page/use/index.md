@@ -7,7 +7,7 @@ layout: "plain"
 comments: false
 menu:
     main:
-        weight: 5
+        weight: 6
         params:
             icon: heart
 ---

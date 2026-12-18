@@ -1,0 +1,45 @@
+{{- /* 近況頁的主體。Page = 要顯示的那篇近況；Section = content/now 這個區塊 */ -}}
+{{- $p := .Page -}}
+{{- $all := .Section.RegularPages.ByDate.Reverse -}}
+{{- $latest := index $all 0 -}}
+{{- $isLatest := eq $p.RelPermalink $latest.RelPermalink -}}
+{{- $fmt := or site.Params.dateFormat.published "2006-01-02" -}}
+
+<section class="now-page">
+    <header class="now-hero">
+        <div class="now-label">
+            <span class="now-dot{{ if not $isLatest }} is-past{{ end }}"></span>
+            {{ if $isLatest }}最近在幹嘛{{ else }}以前的近況{{ end }}
+        </div>
+        {{ with $p.Params.summary }}<p class="now-summary">{{ . | markdownify }}</p>{{ end }}
+        <div class="now-updated">
+            <time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date | time.Format $fmt }}</time> 更新
+            {{ if not $isLatest }} · <a href="{{ .Section.RelPermalink }}">看最新的近況 →</a>{{ end }}
+        </div>
+    </header>
+
+    {{ if gt (len $all) 1 }}
+    <nav class="now-history" aria-label="近況紀錄">
+        <span class="now-history-title">近況紀錄</span>
+        <ol>
+            {{ range $i, $e := $all }}
+                {{ $href := cond (eq $i 0) $.Section.RelPermalink $e.RelPermalink }}
+                <li{{ if eq $e.RelPermalink $p.RelPermalink }} class="is-current"{{ end }}>
+                    <a href="{{ $href }}">{{ $e.Date | time.Format $fmt }}</a>
+                </li>
+            {{ end }}
+        </ol>
+    </nav>
+    {{ end }}
+
+    {{- /* 每個 ## 標題切成一張卡片；第一個標題前的文字放在卡片上方 */ -}}
+    {{- $parts := split (string $p.Content) "<h2" -}}
+    {{ with trim (index $parts 0) " \n" }}
+        <div class="article-content now-intro">{{ . | safeHTML }}</div>
+    {{ end }}
+    <div class="now-grid">
+        {{ range after 1 $parts }}
+            <article class="now-card article-content">{{ printf "<h2%s" . | safeHTML }}</article>
+        {{ end }}
+    </div>
+</section>

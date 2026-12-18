@@ -1,0 +1,9 @@
+{{ define "body-class" }}template-now{{ end }}
+{{ define "main" }}
+    {{ with .RegularPages.ByDate.Reverse }}
+        {{ partial "now/view.html" (dict "Page" (index . 0) "Section" $) }}
+    {{ else }}
+        <p>還沒有近況，在 content/now/ 新增一篇吧。</p>
+    {{ end }}
+    {{ partialCached "footer/footer" . }}
+{{ end }}

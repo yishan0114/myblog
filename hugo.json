@@ -82,7 +82,23 @@
           "type": "search"
         },
         {
+          "type": "now"
+        },
+        {
           "type": "archives"
+        },
+        {
+          "type": "links",
+          "params": {
+            "title": "站內連結",
+            "links": [
+              { "name": "所有文章", "url": "/archives/" },
+              { "name": "近況", "url": "/now/" },
+              { "name": "隨機文章", "url": "/random/" },
+              { "name": "留言區", "url": "/comments/" },
+              { "name": "愛用", "url": "/use/" }
+            ]
+          }
         }
       ],
       "page": [

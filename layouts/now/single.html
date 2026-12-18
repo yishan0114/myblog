@@ -1,0 +1,5 @@
+{{ define "body-class" }}template-now{{ end }}
+{{ define "main" }}
+    {{ partial "now/view.html" (dict "Page" . "Section" .CurrentSection) }}
+    {{ partialCached "footer/footer" . }}
+{{ end }}
