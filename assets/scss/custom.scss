@@ -244,3 +244,6 @@
 :root {
     --body-background: #f5f3fb;
 }
+
+/* 12 月限定的藍天、積雪、聖誕帽樣式放在 _snow-season.scss */
+@import "snow-season";
